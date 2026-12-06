@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: d.kostenko
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: coursework_local_password
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./db:/docker-entrypoint-initdb.d:ro
+      - ./queries:/queries:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d 'd.kostenko'"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  postgres_data:

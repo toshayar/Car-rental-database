@@ -1,0 +1,117 @@
+-- Data set: English. Loaded automatically after schema.sql by Docker Compose.
+
+INSERT INTO branch (name, city, address, phone) VALUES
+    ('Nevsky Center', 'Saint Petersburg', 'Nevsky Prospekt 24', '+78125550101'),
+    ('Pulkovo Airport', 'Saint Petersburg', 'Pulkovskoe Shosse 41', '+78125550102'),
+    ('Vasilievsky Island', 'Saint Petersburg', '6th Line 31', '+78125550103'),
+    ('Moscow Central', 'Moscow', 'Tverskaya Street 12', '+74955550104'),
+    ('Sheremetyevo Airport', 'Moscow', 'Sheremetyevo Highway 5', '+74955550105'),
+    ('Kazan Center', 'Kazan', 'Baumana Street 19', '+78435550106'),
+    ('Sochi Resort', 'Sochi', 'Kurortny Prospekt 50', '+78625550107'),
+    ('Kaliningrad Port', 'Kaliningrad', 'Leninsky Prospekt 14', '+74015550108'),
+    ('Novosibirsk Center', 'Novosibirsk', 'Krasny Prospekt 35', '+73835550109'),
+    ('Yekaterinburg Center', 'Yekaterinburg', 'Lenina Street 8', '+73435550110');
+
+INSERT INTO car_model (brand, model_name, car_class, seat_count, daily_rate) VALUES
+    ('Kia', 'Rio', 'economy', 5, 2200.00),
+    ('Hyundai', 'Solaris', 'economy', 5, 2300.00),
+    ('Skoda', 'Octavia', 'comfort', 5, 3200.00),
+    ('Toyota', 'Camry', 'comfort', 5, 4200.00),
+    ('Volkswagen', 'Tiguan', 'suv', 5, 4800.00),
+    ('Toyota', 'RAV4', 'suv', 5, 5200.00),
+    ('Mercedes-Benz', 'E-Class', 'premium', 5, 9500.00),
+    ('BMW', '5 Series', 'premium', 5, 9800.00),
+    ('Volkswagen', 'Caravelle', 'minivan', 9, 6500.00),
+    ('Renault', 'Duster', 'suv', 5, 3600.00);
+
+INSERT INTO extra_option (name, daily_price) VALUES
+    ('Child seat', 300.00),
+    ('GPS navigator', 250.00),
+    ('Winter tires', 400.00),
+    ('Additional driver', 500.00),
+    ('Roof box', 350.00),
+    ('Wi-Fi router', 200.00),
+    ('Snow chains', 150.00),
+    ('Bike rack', 300.00),
+    ('Dash camera', 180.00),
+    ('Full insurance', 800.00);
+
+INSERT INTO customer (last_name, first_name, phone, email, license_number) VALUES
+    ('Ivanov', 'Ivan', '+79115550001', 'ivan.ivanov@example.com', '7800000001'),
+    ('Petrova', 'Anna', '+79115550002', 'anna.petrova@example.com', '7800000002'),
+    ('Sidorov', 'Pavel', '+79115550003', 'pavel.sidorov@example.com', '7800000003'),
+    ('Smirnova', 'Olga', '+79115550004', 'olga.smirnova@example.com', '7800000004'),
+    ('Kuznetsov', 'Dmitry', '+79115550005', 'dmitry.kuznetsov@example.com', '7800000005'),
+    ('Popova', 'Elena', '+79115550006', 'elena.popova@example.com', '7800000006'),
+    ('Volkov', 'Sergey', '+79115550007', 'sergey.volkov@example.com', '7800000007'),
+    ('Sokolova', 'Maria', '+79115550008', 'maria.sokolova@example.com', '7800000008'),
+    ('Lebedev', 'Andrey', '+79115550009', 'andrey.lebedev@example.com', '7800000009'),
+    ('Kozlova', 'Natalia', '+79115550010', 'natalia.kozlova@example.com', '7800000010'),
+    ('Novikov', 'Alexey', '+79115550011', 'alexey.novikov@example.com', '7800000011'),
+    ('Morozova', 'Irina', '+79115550012', 'irina.morozova@example.com', '7800000012');
+
+INSERT INTO car (car_model_id, home_branch_id, plate_number, vin, production_year, color) VALUES
+    (1, 1, 'A101AA78', 'XW8ZZZ61ZNG000001', 2022, 'white'),
+    (1, 2, 'B202BB78', 'XW8ZZZ61ZNG000002', 2023, 'black'),
+    (2, 1, 'C303CC78', 'XW8ZZZ61ZNG000003', 2021, 'silver'),
+    (2, 4, 'E404EE78', 'XW8ZZZ61ZNG000004', 2022, 'blue'),
+    (3, 1, 'H505HH78', 'XW8ZZZ61ZNG000005', 2023, 'gray'),
+    (3, 4, 'K606KK78', 'XW8ZZZ61ZNG000006', 2024, 'white'),
+    (4, 2, 'M707MM78', 'XW8ZZZ61ZNG000007', 2022, 'black'),
+    (4, 6, 'O808OO78', 'XW8ZZZ61ZNG000008', 2023, 'silver'),
+    (5, 3, 'P909PP78', 'XW8ZZZ61ZNG000009', 2024, 'white'),
+    (5, 5, 'T110TT77', 'XW8ZZZ61ZNG000010', 2022, 'gray'),
+    (6, 7, 'X211XX77', 'XW8ZZZ61ZNG000011', 2023, 'green'),
+    (6, 1, 'Y312YY77', 'XW8ZZZ61ZNG000012', 2024, 'blue'),
+    (7, 4, 'A413AB77', 'XW8ZZZ61ZNG000013', 2025, 'black'),
+    (8, 2, 'B514BC77', 'XW8ZZZ61ZNG000014', 2025, 'white'),
+    (9, 7, 'C615CE16', 'XW8ZZZ61ZNG000015', 2023, 'silver'),
+    (10, 8, 'E716EH23', 'XW8ZZZ61ZNG000016', 2022, 'red'),
+    (10, 6, 'H817HK39', 'XW8ZZZ61ZNG000017', 2021, 'gray'),
+    (3, 5, 'K918KM78', 'XW8ZZZ61ZNG000018', 2025, 'blue');
+
+INSERT INTO rental (customer_id, car_id, pickup_branch_id, return_branch_id, pickup_at, planned_return_at, returned_at, daily_rate) VALUES
+    (1, 1, 1, 1, '2026-01-10 10:00:00+03', '2026-01-13 10:00:00+03', '2026-01-13 09:30:00+03', 2200.00),
+    (2, 3, 1, 1, '2026-01-15 12:00:00+03', '2026-01-20 12:00:00+03', '2026-01-20 11:00:00+03', 2300.00),
+    (3, 5, 1, 1, '2026-02-02 09:00:00+03', '2026-02-06 09:00:00+03', '2026-02-06 10:00:00+03', 3200.00),
+    (4, 7, 2, 2, '2026-02-10 14:00:00+03', '2026-02-17 14:00:00+03', '2026-02-17 13:00:00+03', 4200.00),
+    (1, 9, 3, 3, '2026-03-01 10:00:00+03', '2026-03-05 10:00:00+03', '2026-03-05 10:00:00+03', 4800.00),
+    (5, 2, 2, 2, '2026-03-12 11:00:00+03', '2026-03-15 11:00:00+03', '2026-03-15 12:00:00+03', 2200.00),
+    (6, 4, 4, 6, '2026-03-20 10:00:00+03', '2026-03-23 10:00:00+03', '2026-03-23 09:00:00+03', 2300.00),
+    (2, 13, 4, 4, '2026-04-02 10:00:00+03', '2026-04-05 10:00:00+03', '2026-04-05 11:00:00+03', 9500.00),
+    (7, 10, 5, 5, '2026-04-10 10:00:00+03', '2026-04-17 10:00:00+03', '2026-04-17 10:00:00+03', 4800.00),
+    (3, 11, 7, 7, '2026-05-01 10:00:00+03', '2026-05-08 10:00:00+03', '2026-05-08 09:00:00+03', 5200.00),
+    (8, 15, 7, 2, '2026-05-15 10:00:00+03', '2026-05-20 10:00:00+03', '2026-05-20 12:00:00+03', 6500.00),
+    (9, 14, 2, 1, '2026-06-03 10:00:00+03', '2026-06-06 10:00:00+03', '2026-06-06 10:00:00+03', 9800.00),
+    (4, 12, 1, 4, '2026-06-10 10:00:00+03', '2026-06-14 10:00:00+03', '2026-06-14 11:00:00+03', 5200.00),
+    (10, 8, 6, 6, '2026-06-20 10:00:00+03', '2026-06-25 10:00:00+03', '2026-06-25 10:00:00+03', 4200.00),
+    (5, 16, 8, 8, '2026-07-01 10:00:00+03', '2026-07-08 10:00:00+03', '2026-07-08 09:00:00+03', 3600.00),
+    (6, 6, 4, 1, '2026-07-10 10:00:00+03', '2026-07-14 10:00:00+03', '2026-07-14 10:00:00+03', 3200.00),
+    (1, 1, 1, 9, '2026-08-02 10:00:00+03', '2026-08-06 10:00:00+03', '2026-08-06 09:00:00+03', 2100.00),
+    (7, 3, 1, 1, '2026-08-15 10:00:00+03', '2026-08-18 10:00:00+03', '2026-08-18 10:00:00+03', 2300.00),
+    (9, 9, 3, 3, '2026-09-05 10:00:00+03', '2026-09-12 10:00:00+03', '2026-09-12 09:00:00+03', 4800.00),
+    (11, 7, 2, 10, '2026-09-20 10:00:00+03', '2026-09-25 10:00:00+03', '2026-09-25 14:00:00+03', 4200.00),
+    (8, 9, 3, 3, '2026-10-05 10:00:00+03', '2026-10-09 10:00:00+03', '2026-10-09 10:00:00+03', 4800.00),
+    (3, 2, 2, 2, '2026-11-28 10:00:00+03', '2026-12-05 10:00:00+03', NULL, 2200.00),
+    (10, 10, 5, 5, '2026-11-20 10:00:00+03', '2026-11-27 10:00:00+03', NULL, 4800.00),
+    (2, 2, 2, 2, '2026-12-10 10:00:00+03', '2026-12-14 10:00:00+03', NULL, 2200.00);
+
+INSERT INTO rental_option (rental_id, extra_option_id, quantity) VALUES
+    (1, 1, 1),
+    (1, 2, 1),
+    (2, 2, 1),
+    (3, 1, 1),
+    (3, 10, 1),
+    (4, 4, 1),
+    (4, 10, 1),
+    (5, 5, 1),
+    (8, 10, 1),
+    (9, 8, 1),
+    (10, 2, 1),
+    (10, 8, 2),
+    (11, 1, 5),
+    (11, 6, 1),
+    (13, 2, 1),
+    (14, 9, 1),
+    (17, 10, 1),
+    (22, 3, 1);

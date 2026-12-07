@@ -1,5 +1,3 @@
--- Data set: English. Loaded automatically after schema.sql by Docker Compose.
-
 INSERT INTO branch (name, city, address, phone) VALUES
     ('Nevsky Center', 'Saint Petersburg', 'Nevsky Prospekt 24', '+78125550101'),
     ('Pulkovo Airport', 'Saint Petersburg', 'Pulkovskoe Shosse 41', '+78125550102'),

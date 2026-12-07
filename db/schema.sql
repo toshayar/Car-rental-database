@@ -1,11 +1,7 @@
--- Run inside database d.kostenko.
-
--- needed for EXCLUDE with "car_id WITH =" together with a range
+-- расширение нужно чтобы проверять пересечения аренды одной машины
 CREATE EXTENSION btree_gist;
 
--- ---------------------------------------------------------------
--- Tables
--- ---------------------------------------------------------------
+-- таблицы
 
 CREATE TABLE branch (
     branch_id bigint GENERATED ALWAYS AS IDENTITY,
@@ -67,9 +63,7 @@ CREATE TABLE rental_option (
     quantity        smallint NOT NULL
 );
 
--- ---------------------------------------------------------------
--- Constraints, grouped by table (parents first)
--- ---------------------------------------------------------------
+-- ограничения по таблицам сначала те на которые идут ссылки
 
 ALTER TABLE branch
     ADD CONSTRAINT pk_branch PRIMARY KEY (branch_id),
@@ -134,9 +128,9 @@ ALTER TABLE rental
         REFERENCES branch (branch_id) ON UPDATE CASCADE ON DELETE RESTRICT,
     ADD CONSTRAINT fk_rental_return_branch FOREIGN KEY (return_branch_id)
         REFERENCES branch (branch_id) ON UPDATE CASCADE ON DELETE RESTRICT,
-    -- one car cannot be in two rentals at the same time;
-    -- the period ends at the real return, or at the planned return if the car is not back yet;
-    -- the end is excluded, so a rental may start at the moment of the previous return
+    -- одна машина не может быть сразу в двух арендах
+    -- берем фактический возврат если его нет то плановый
+    -- конец периода не входит в аренду поэтому новую можно начать в момент возврата
     ADD CONSTRAINT ex_rental_car_no_overlap EXCLUDE USING gist (
         car_id WITH =,
         tstzrange(pickup_at, COALESCE(returned_at, planned_return_at), '[)') WITH &&
@@ -150,10 +144,8 @@ ALTER TABLE rental_option
     ADD CONSTRAINT fk_rental_option_extra FOREIGN KEY (extra_option_id)
         REFERENCES extra_option (extra_option_id) ON UPDATE CASCADE ON DELETE RESTRICT;
 
--- ---------------------------------------------------------------
--- Indexes on foreign keys (rental.car_id is covered by the EXCLUDE index;
--- rental_option.rental_id is covered by the primary key)
--- ---------------------------------------------------------------
+-- индексы по внешним ключам для rental.car_id уже есть индекс ограничения
+-- для rental_option.rental_id хватает первичного ключа
 
 CREATE INDEX ix_car_car_model_id ON car (car_model_id);
 CREATE INDEX ix_car_home_branch_id ON car (home_branch_id);
@@ -162,7 +154,7 @@ CREATE INDEX ix_rental_pickup_branch_id ON rental (pickup_branch_id);
 CREATE INDEX ix_rental_return_branch_id ON rental (return_branch_id);
 CREATE INDEX ix_rental_option_extra_option_id ON rental_option (extra_option_id);
 
--- Query-driven indexes for the demonstration queries.
+-- индексы для запросов из проекта
 CREATE INDEX ix_car_model_class_rate ON car_model (car_class, daily_rate);
 CREATE INDEX ix_rental_unfinished ON rental (pickup_at, rental_id) WHERE returned_at IS NULL;
 CREATE INDEX ix_car_production_year ON car (production_year);
